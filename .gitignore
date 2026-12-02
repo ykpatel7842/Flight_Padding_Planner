@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Raw BTS downloads are large; keep them local
+data/raw/*
+data/incoming/
+!data/raw/.gitkeep
+
+# Generated database, models and outputs
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/models/
+data/synthetic/*
+!data/synthetic/.gitkeep
+output/*
+!output/.gitkeep
+
+# Secrets (cloud bonus): never commit
+.env
+.streamlit/secrets.toml
+# Local Claude Code permissions (machine-specific)
+.claude/settings.local.json
+# Instructor's course material: not ours to publish
+Project guidelines/
+
+# Deliberately broken test files (python -m fpp broken)
+data/test_files/

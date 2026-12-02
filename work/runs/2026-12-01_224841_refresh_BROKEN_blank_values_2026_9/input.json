@@ -1,0 +1,15 @@
+{
+  "before": {
+    "name": "BROKEN_blank_values_2026_9.csv",
+    "path": "data\\test_files\\BROKEN_blank_values_2026_9.csv",
+    "bytes": 412942,
+    "sha256": "733b5d2f0371f72ddd7f109a94d98157312e401863ae93891c2d9c14b684c4a6"
+  },
+  "after": {
+    "name": "BROKEN_blank_values_2026_9.csv",
+    "path": "C:\\Users\\ypate\\Projects\\Flight_Padding_Project\\data\\synthetic\\BROKEN_blank_values_2026_9.csv",
+    "bytes": 412942,
+    "sha256": "733b5d2f0371f72ddd7f109a94d98157312e401863ae93891c2d9c14b684c4a6"
+  },
+  "unchanged": true
+}

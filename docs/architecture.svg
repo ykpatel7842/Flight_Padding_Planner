@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#0f172a}
+      .s{font-size:12px;fill:#475569}
+      .h{font-size:13px;font-weight:700;fill:#0f766e;letter-spacing:.06em}
+      .ln{stroke:#334155;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .dash{stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:5 4;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1280" height="620" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#0f172a">Airline Schedule Padding Planner: one workflow run</text>
+  <text x="40" y="68" class="s">AA flights touching DFW · BTS Reporting Carrier On-Time Performance · class project, not affiliated with American Airlines</text>
+
+  <!-- command band -->
+  <rect x="40" y="88" width="1200" height="44" rx="8" fill="#0f172a"/>
+  <text x="60" y="116" font-size="16" fill="#fff" font-family="Consolas, monospace">/refresh-dashboard data/raw/…_2026_9.zip</text>
+  <text x="520" y="116" font-size="13" fill="#cbd5e1">Claude Code skill · .claude/skills/refresh-dashboard/SKILL.md · runs every step below, logs each to work/runs/</text>
+
+  <!-- section label: python pipeline -->
+  <rect x="40" y="150" width="840" height="250" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="56" y="172" class="h">1 · fpp refresh (Python agents, deterministic)</text>
+
+  <!-- raw file -->
+  <rect x="56" y="190" width="130" height="90" rx="8" fill="#fff" stroke="#64748b"/>
+  <text x="70" y="216" class="t">Raw BTS file</text>
+  <text x="70" y="236" class="s">data/raw/ (never</text>
+  <text x="70" y="252" class="s">edited; SHA-256</text>
+  <text x="70" y="268" class="s">before and after)</text>
+
+  <!-- loader -->
+  <rect x="216" y="190" width="150" height="90" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+  <text x="230" y="216" class="t">Loader</text>
+  <text x="230" y="236" class="s">AA × DFW filter,</text>
+  <text x="230" y="252" class="s">value checks; stop</text>
+  <text x="230" y="268" class="s">if &gt; 1% rows bad</text>
+
+  <!-- sqlite -->
+  <rect x="396" y="190" width="130" height="90" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="410" y="216" class="t">SQLite</text>
+  <text x="410" y="236" class="s">data/fpp.db</text>
+  <text x="410" y="252" class="s">flights, load_log,</text>
+  <text x="410" y="268" class="s">recommendations</text>
+
+  <!-- analyst -->
+  <rect x="556" y="190" width="140" height="90" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+  <text x="570" y="216" class="t">Analyst</text>
+  <text x="570" y="236" class="s">scheduled vs actual</text>
+  <text x="570" y="252" class="s">block, 5 delay causes,</text>
+  <text x="570" y="268" class="s">DFW turn pairs</text>
+
+  <!-- planner/reviewer -->
+  <rect x="556" y="300" width="160" height="84" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+  <text x="570" y="324" class="t">Planner ⇄ Reviewer</text>
+  <text x="570" y="344" class="s">70th-pct block, value</text>
+  <text x="570" y="360" class="s">at $98.41/min; ≥12 mo,</text>
+  <text x="570" y="376" class="s">≥100 flights, ≤3 rounds</text>
+
+  <!-- verify -->
+  <rect x="740" y="300" width="128" height="84" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+  <text x="752" y="324" class="t">fpp verify</text>
+  <text x="752" y="344" class="s">independent script</text>
+  <text x="752" y="360" class="s">recomputes all lines</text>
+  <text x="752" y="376" class="s">→ verify.json</text>
+
+  <!-- brief -->
+  <rect x="396" y="300" width="130" height="84" rx="8" fill="#fff" stroke="#64748b"/>
+  <text x="410" y="324" class="t">Brief (pending)</text>
+  <text x="410" y="344" class="s">brief_YYYY-MM.md</text>
+  <text x="410" y="360" class="s">recommendations</text>
+  <text x="410" y="376" class="s">_YYYY-MM.csv</text>
+
+  <path class="ln" d="M186,235 H214"/>
+  <path class="ln" d="M366,235 H394"/>
+  <path class="ln" d="M526,235 H554"/>
+  <path class="ln" d="M626,280 V298"/>
+  <path class="ln" d="M556,342 H528"/>
+  <path class="ln" d="M716,342 H738"/>
+  <path class="dash" d="M461,298 V282"/>
+
+  <!-- section 2: claude agents -->
+  <rect x="900" y="150" width="340" height="250" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="916" y="172" class="h" style="fill:#c2410c">2–3 · Claude agents + MCP</text>
+
+  <rect x="916" y="190" width="308" height="90" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+  <text x="930" y="216" class="t">Reviewer subagent (.claude/agents/)</text>
+  <text x="930" y="236" class="s">runs fpp verify, recomputes the top 5 lines from</text>
+  <text x="930" y="252" class="s">the flights table, checks rejected rows, reports</text>
+  <text x="930" y="268" class="s">planted text → reviewer_report.md (read-only)</text>
+
+  <rect x="916" y="300" width="308" height="84" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2"/>
+  <text x="930" y="324" class="t">Chrome DevTools MCP</text>
+  <text x="930" y="344" class="s">opens the dashboard, picks the new month,</text>
+  <text x="930" y="360" class="s">full-page screenshot, console errors</text>
+  <text x="930" y="376" class="s">→ dashboard.png</text>
+
+  <path class="ln" d="M868,342 C885,342 885,235 914,235"/>
+  <path class="ln" d="M1070,280 V298"/>
+
+  <!-- bottom row -->
+  <rect x="40" y="430" width="560" height="150" rx="10" fill="#fefce8" stroke="#facc15"/>
+  <text x="56" y="454" class="h" style="fill:#a16207">4 · A PERSON APPROVES</text>
+  <text x="56" y="482" class="t">The skill asks: Approve / Reject / Not now</text>
+  <text x="56" y="504" class="s">fpp approve 2026-09 --by "Yash Patel" --run work/runs/&lt;run&gt;</text>
+  <text x="56" y="524" class="s">Until then the brief stays pending and the dashboard hides it.</text>
+  <text x="56" y="544" class="s">Nothing is published, pushed or sent without this step.</text>
+
+  <rect x="640" y="430" width="600" height="150" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="656" y="454" class="h" style="fill:#047857">5 · DASHBOARD (streamlit run dashboard/app.py)</text>
+  <text x="656" y="482" class="t">Key decision first: top 5 schedule changes + headline figures</text>
+  <text x="656" y="504" class="s">Planner's words, not column names · data month and analysis window</text>
+  <text x="656" y="524" class="s">On-time trend chart, ranked recommendations table, sign-off status</text>
+  <text x="656" y="544" class="s">"What this data can't tell you" box · source: BTS TranStats</text>
+
+  <path class="ln" d="M1070,384 V410 H320 V428"/>
+  <path class="ln" d="M600,505 H638"/>
+
+  <text x="40" y="606" class="s">Every step writes to work/runs/&lt;date&gt;_&lt;time&gt;_&lt;label&gt;/run_log.md: input.json · load.json · rejected_rows.csv · brief · CSV · verify.json · reviewer_report.md · dashboard.png · approval</text>
+</svg>

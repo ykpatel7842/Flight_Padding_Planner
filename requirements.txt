@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+streamlit>=1.40
+plotly>=5.20
+scikit-learn==1.7.0      # pinned: the saved forecast models load only with this version
+pymysql>=1.1             # cloud bonus: hosted dashboard reads the class MySQL database
+joblib>=1.3
+openpyxl>=3.1
+pytest>=8.0

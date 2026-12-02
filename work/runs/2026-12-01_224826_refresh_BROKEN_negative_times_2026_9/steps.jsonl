@@ -1,0 +1,2 @@
+{"time": "2026-12-01T22:48:26", "step": "input", "status": "OK", "seconds": null, "detail": "BROKEN_negative_times_2026_9.csv, 0.4 MB, sha256 520108e6f50971f2...", "files": ["input.json"]}
+{"time": "2026-12-01T22:48:27", "step": "stopped", "status": "FAIL", "seconds": null, "detail": "LoadError: BROKEN_negative_times_2026_9.csv: 146 of 2,948 AA x DFW rows (5.0%) failed value checks, above the 1% limit, so nothing was loaded. Problems: actual block <= 0 or > 1440 min x146. Re-download the month from BTS or fix the file and try again.", "files": []}

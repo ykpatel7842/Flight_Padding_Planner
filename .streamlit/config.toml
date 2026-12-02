@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#1f5fbf"
+backgroundColor = "#f5f6f8"
+secondaryBackgroundColor = "#eef1f5"
+textColor = "#101828"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+maxUploadSize = 400        # MB; a BTS month is ~27 MB zipped, ~250 MB as CSV
+
+[browser]
+gatherUsageStats = false

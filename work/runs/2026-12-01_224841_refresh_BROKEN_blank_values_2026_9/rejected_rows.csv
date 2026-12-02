@@ -1,0 +1,6 @@
+problems,year,month,flight_date,carrier,flight_number,tail_number,origin,dest,crs_dep_time,dep_time,crs_arr_time,arr_time,dep_delay,arr_delay,taxi_out,taxi_in,crs_elapsed,actual_elapsed,air_time,distance,cancelled,cancellation_code,diverted,carrier_delay,weather_delay,nas_delay,security_delay,late_aircraft_delay
+blank crs_elapsed,2026,9,2026-09-08,AA,1081,N117AA,CLT,DFW,2111,2107.0,2332,2310.0,-4.0,-22.0,20.0,8.0,,123.0,98.0,936,0.0,,0.0,,,,,
+blank crs_elapsed,2026,9,2026-09-10,AA,1094,N107AA,DFW,IAH,710,714.0,831,825.0,4.0,-6.0,18.0,8.0,,72.0,47.0,224,0.0,,0.0,,,,,
+blank crs_elapsed,2026,9,2026-09-11,AA,1066,N104AA,DFW,BOS,1320,1320.0,1711,1704.0,0.0,-7.0,16.0,8.0,,223.0,198.0,1562,0.0,,0.0,,,,,
+blank crs_elapsed,2026,9,2026-09-16,AA,1017,N120AA,ORD,DFW,1826,1849.0,2052,2112.0,23.0,20.0,17.0,8.0,,143.0,118.0,802,0.0,,0.0,0.0,0.0,2.0,0.0,18.0
+blank crs_elapsed,2026,9,2026-09-22,AA,1002,N103AA,DFW,LAX,1000,955.0,1326,1311.0,-5.0,-15.0,19.0,8.0,,196.0,171.0,1235,0.0,,0.0,,,,,

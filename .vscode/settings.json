@@ -1,0 +1,6 @@
+{
+  // Every new VS Code terminal in this project can run `python -m fpp ...` directly.
+  "terminal.integrated.env.windows": { "PYTHONPATH": "src" },
+  "terminal.integrated.env.osx": { "PYTHONPATH": "src" },
+  "terminal.integrated.env.linux": { "PYTHONPATH": "src" }
+}
