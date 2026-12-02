@@ -38,6 +38,7 @@ explorer.exe "/select,$root\data\raw\On_Time_Reporting_Carrier_On_Time_Performan
 $tabs = @(
     "presentation\00_SCRIPT.md",
     "presentation\04_decisions.md",
+    "presentation\05_run_July-2026.md",
     "presentation\02_run_August-2026.md",
     "presentation\03_run_September-2026.md",
     "presentation\01_architecture.png"

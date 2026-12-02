@@ -41,3 +41,25 @@ def test_mysql_tables_get_a_primary_key():
     assert "`rank` BIGINT" in ddl and "`v` DOUBLE" in ddl
     keyed = cloud._ddl("load_log", [(0, "period", "TEXT", 0, None, 1)])
     assert "PRIMARY KEY (`period`)" in keyed and "_row_id" not in keyed
+
+
+def test_upload_plan_covers_every_named_brief(tmp_path):
+    # Several briefs go up together: every one must be approved, and the flights cover
+    # the union of their 12-month windows.
+    path = tmp_path / "real.db"
+    months = [f"{y}-{m:02d}" for y, m in [(2025, 8), (2025, 9), (2025, 10), (2025, 11),
+                                          (2025, 12)] + [(2026, m) for m in range(1, 10)]]
+    with db.connect(path) as con:
+        for p in months:
+            con.execute("INSERT INTO load_log (period, synthetic) VALUES (?, 0)", (p,))
+    for as_of in ["2026-07", "2026-08"]:
+        db.set_brief_status(as_of, "approved", path, decided_by="test")
+    with pytest.raises(ValueError, match="2026-09 is not approved"):
+        cloud.plan(["2026-07", "2026-09"], path)
+    db.set_brief_status("2026-09", "approved", path, decided_by="test")
+    parts = cloud.plan(["2026-09", "2026-07", "2026-08"], path)
+    assert parts["flights"][1] == ("2025-08", "2026-09")
+    assert parts["cell_stats"][1] == ("2026-07", "2026-08", "2026-09")
+    db.set_brief_status("2026-06", "approved", path, decided_by="test")
+    with pytest.raises(ValueError, match="incomplete"):
+        cloud.plan(["2026-06", "2026-07"], path)        # 2025-07 was never loaded

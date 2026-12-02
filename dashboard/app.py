@@ -903,9 +903,9 @@ with tab_start:
         st.caption("Each point is one monthly brief (each looks back 12 months). Falling delay "
                    "fixes mean the schedule is catching up with how flights really run. "
                    "Pick any of these months in the sidebar to open that brief. Briefs "
-                   "before August 2026 used an earlier rule (add time if it removes at least "
+                   "before July 2026 used an earlier rule (add time if it removes at least "
                    "25% of the minutes it adds), so they show many more delay fixes; from "
-                   "August 2026 a change must pay for itself.")
+                   "July 2026 a change must pay for itself.")
         hh = hist.assign(month=pd.to_datetime(hist["as_of"] + "-01"))
         h1, h2 = st.columns(2, gap="large")
         with h1:

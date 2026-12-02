@@ -186,17 +186,19 @@ Live use needs a real-time feed of the inbound's departure; BTS data is monthly.
 
 ## Hosted copy (cloud bonus)
 
-The workflow and the local dashboard always use SQLite. A read-only copy of one
-**approved** brief is published to the class MySQL database, and the same
-`dashboard/app.py` on Streamlit Community Cloud reads it.
+The workflow and the local dashboard always use SQLite. A read-only copy of the
+**approved** briefs is published to the class MySQL database, and the same
+`dashboard/app.py` on Streamlit Community Cloud reads it
+(https://flightpaddingplanner.streamlit.app/: July, August and September 2026).
 
 ```bash
-python -m fpp cloud-upload --as-of 2026-09   # refuses unapproved or synthetic briefs
+python -m fpp cloud-upload --as-of 2026-07 2026-08 2026-09   # refuses unapproved or synthetic briefs
 ```
 
-It copies the brief's 12-month window of flights and its tables, plus the out-of-sample
-test result and the forecast models, then checks the cloud copy against SQLite (lines,
-net value, flights per month). Each upload is logged in `work/runs/<time>_cloud-upload_<month>/`.
+It replaces the cloud copy with the named briefs' tables and the flights in their combined
+12-month windows (14 months for these three), plus the out-of-sample test result and the
+forecast models, then checks the cloud copy against SQLite (each brief's lines and net value,
+flights per month). Each upload is logged in `work/runs/<time>_cloud-upload_<months>/`.
 
 Credentials are never in the repository. Locally they are in `.env` (git-ignored):
 `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`. On Streamlit Cloud the same

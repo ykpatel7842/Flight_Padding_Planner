@@ -90,9 +90,10 @@ def main(argv=None) -> int:
     s.add_argument("--out", default=None, help=f"folder (default {config.OUTPUT_DIR})")
     s.add_argument("--no-excel", action="store_true")
 
-    s = sub.add_parser("cloud-upload", help="copy one APPROVED brief and its 12 months of "
-                                            "flights to the class MySQL database (cloud bonus)")
-    s.add_argument("--as-of", required=True, help="approved brief month YYYY-MM")
+    s = sub.add_parser("cloud-upload", help="copy APPROVED briefs and the flights behind them "
+                                            "to the class MySQL database (cloud bonus)")
+    s.add_argument("--as-of", required=True, nargs="+",
+                   help="one or more approved brief months YYYY-MM (replaces the cloud copy)")
 
     a = p.parse_args(argv)
     try:
@@ -226,15 +227,18 @@ def _dispatch(p, a) -> int:
     elif a.cmd == "cloud-upload":
         from . import cloud
         from .runlog import RunLog
-        cloud.plan(a.as_of, a.db)                       # refuse before creating a run folder
+        months = sorted(set(a.as_of))
+        cloud.plan(months, a.db)                        # refuse before creating a run folder
         cloud.settings()                                # fail early if .env is incomplete
-        run = RunLog.start(f"cloud-upload_{a.as_of}", "fpp " + " ".join(sys.argv[1:]), a.db,
+        label = months[0] if len(months) == 1 else f"{months[0]}_to_{months[-1]}"
+        run = RunLog.start(f"cloud-upload_{label}", "fpp " + " ".join(sys.argv[1:]), a.db,
                            synthetic=False)
-        run.step("approved brief", "OK", f"brief {a.as_of} is approved; copying it to the "
-                                         f"class MySQL database (connection details in .env, not logged)")
+        run.step("approved briefs", "OK", f"briefs {', '.join(months)} are approved; copying them "
+                                          "to the class MySQL database (connection details in "
+                                          ".env, not logged)")
         try:
-            counts = cloud.upload(a.as_of, a.db, run)
-            results = cloud.check(a.as_of, a.db)
+            counts = cloud.upload(months, a.db, run)
+            results = cloud.check(months, a.db)
         except Exception as e:
             run.step("stopped", "FAIL", f"{type(e).__name__}: {e}")
             run.finish("STOPPED")

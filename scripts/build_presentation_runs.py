@@ -3,7 +3,7 @@
     python scripts/build_presentation_runs.py
 
 Reads the run folders in work/runs/ (never changes them) and the database, and writes
-presentation/02_run_August-2026.md and presentation/03_run_September-2026.md, plus the
+presentation/02_run_August-2026.md, 03_run_September-2026.md and 05_run_July-2026.md, plus the
 dashboard screenshots in presentation/img/. Called by presentation/open.ps1.
 """
 import json
@@ -21,6 +21,7 @@ OUT = ROOT / "presentation"
 RUNS = [  # (output file, month label, YYYY-MM, run folder)
     ("02_run_August-2026.md", "August 2026", "2026-08", "2026-12-01_234446_August-2026"),
     ("03_run_September-2026.md", "September 2026", "2026-09", "2026-12-01_234533_September-2026"),
+    ("05_run_July-2026.md", "July 2026", "2026-07", "2026-12-02_140846_refresh_2026-07"),
 ]
 WHO = {  # which agent or check did each logged step
     "input": "Loader", "load": "Loader", "analyst": "Analyst",

@@ -1,0 +1,13 @@
+{
+  "period": "2026-07",
+  "source_file": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_7.zip",
+  "rows_in_file": 631970,
+  "rows_carrier": 89200,
+  "carrier_ontime_pct": 66.92,
+  "rows_loaded": 29487,
+  "rows_rejected": 0,
+  "hub_ontime_pct": 64.21,
+  "synthetic": 0,
+  "warnings": "",
+  "loaded_at": "2026-12-02T14:08:59"
+}

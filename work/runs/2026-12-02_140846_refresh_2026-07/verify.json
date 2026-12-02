@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-07",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "rules",
+      "status": "PASS",
+      "checked": 3,
+      "failures": [],
+      "n_failures": 0
+    },
+    {
+      "check": "coverage",
+      "status": "PASS",
+      "checked": 329406,
+      "failures": [],
+      "n_failures": 0
+    },
+    {
+      "check": "recompute",
+      "status": "PASS",
+      "checked": 962,
+      "failures": [],
+      "n_failures": 0
+    },
+    {
+      "check": "arithmetic",
+      "status": "PASS",
+      "checked": 979,
+      "failures": [],
+      "n_failures": 0
+    },
+    {
+      "check": "ranks",
+      "status": "PASS",
+      "checked": 3,
+      "failures": [],
+      "n_failures": 0
+    },
+    {
+      "check": "load",
+      "status": "PASS",
+      "checked": 37,
+      "failures": [],
+      "n_failures": 0
+    }
+  ]
+}

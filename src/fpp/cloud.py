@@ -118,29 +118,46 @@ def fetch_file(name: str) -> Path | None:
 
 
 # ---------------------------------------------------------------- uploading
-def plan(as_of: str, db_path=None) -> dict[str, tuple[str, tuple]]:
-    """Which rows of each SQLite table go up. Refuses an unapproved or incomplete brief."""
+def _months(as_ofs) -> list[str]:
+    return sorted({as_ofs} if isinstance(as_ofs, str) else set(as_ofs))
+
+
+def plan(as_ofs, db_path=None) -> dict[str, tuple[str, tuple]]:
+    """Which rows of each SQLite table go up for one or more briefs.
+
+    Refuses if any brief is unapproved or its 12-month window is incomplete, or the DB is
+    synthetic. Flights cover the union of the briefs' windows (contiguous months).
+    """
     from . import db
     from .periods import window
     path = Path(db_path or config.DB_PATH)
-    st = db.read_sql("SELECT status FROM brief_status WHERE as_of = ?", path, (as_of,))
-    if st.empty or st["status"].iloc[0] != "approved":
-        raise ValueError(f"brief {as_of} is not approved; a person approves before anything "
-                         "is published (python -m fpp approve)")
-    start, end = window(as_of, config.WINDOW_MONTHS)
+    months = _months(as_ofs)
+    if not months:
+        raise ValueError("name at least one approved brief month (--as-of YYYY-MM)")
     have = set(db.loaded_periods(path))
-    need = pd.period_range(start, end, freq="M").strftime("%Y-%m").tolist()
-    if missing := [m for m in need if m not in have]:
-        raise ValueError(f"brief {as_of} window is incomplete; missing {missing}")
+    starts, ends = [], []
+    for as_of in months:
+        st = db.read_sql("SELECT status FROM brief_status WHERE as_of = ?", path, (as_of,))
+        if st.empty or st["status"].iloc[0] != "approved":
+            raise ValueError(f"brief {as_of} is not approved; a person approves before "
+                             "anything is published (python -m fpp approve)")
+        start, end = window(as_of, config.WINDOW_MONTHS)
+        need = pd.period_range(start, end, freq="M").strftime("%Y-%m").tolist()
+        if missing := [m for m in need if m not in have]:
+            raise ValueError(f"brief {as_of} window is incomplete; missing {missing}")
+        starts.append(start)
+        ends.append(end)
     if db.read_sql("SELECT MAX(synthetic) s FROM load_log", path)["s"].iloc[0]:
         raise ValueError("this database holds synthetic data; only real BTS data goes to the cloud")
+    span = (min(starts), max(ends))
+    in_briefs = ("as_of IN (" + ", ".join("?" * len(months)) + ")", tuple(months))
     return {
-        "flights": ("period BETWEEN ? AND ?", (start, end)),
-        "load_log": ("period BETWEEN ? AND ?", (start, end)),
+        "flights": ("period BETWEEN ? AND ?", span),
+        "load_log": ("period BETWEEN ? AND ?", span),
         "recommendations": ("1 = 1", ()),
-        "cell_stats": ("as_of = ?", (as_of,)),
-        "turn_stats": ("as_of = ?", (as_of,)),
-        "run_log": ("as_of = ?", (as_of,)),
+        "cell_stats": in_briefs,
+        "turn_stats": in_briefs,
+        "run_log": in_briefs,
         "brief_status": ("1 = 1", ()),
     }
 
@@ -169,9 +186,9 @@ INDEXES = {"flights": ["period", "origin, dest"], "recommendations": ["as_of"],
            "cell_stats": ["as_of"], "turn_stats": ["as_of"], "run_log": ["as_of"]}
 
 
-def upload(as_of: str, db_path=None, run=None) -> dict:
-    """Replace the cloud copy with this approved brief. Returns row counts per table."""
-    parts = plan(as_of, db_path)
+def upload(as_ofs, db_path=None, run=None) -> dict:
+    """Replace the cloud copy with these approved briefs. Returns row counts per table."""
+    parts = plan(as_ofs, db_path)
     src = sqlite3.connect(Path(db_path or config.DB_PATH))
     con = connect()
     counts = {}
@@ -220,21 +237,26 @@ def upload(as_of: str, db_path=None, run=None) -> dict:
     return counts
 
 
-def check(as_of: str, db_path=None) -> list[tuple[str, bool, str]]:
-    """Compare the cloud copy with SQLite: the brief's lines and value, and flight counts."""
+def check(as_ofs, db_path=None) -> list[tuple[str, bool, str]]:
+    """Compare the cloud copy with SQLite: each brief's lines and value, and flight counts."""
     from . import db
+    from .periods import window
     q_local = lambda s, p=(): db.read_sql(s, db_path, p)        # noqa: E731
     out = []
+    months = _months(as_ofs)
     sql = ("SELECT COUNT(*) n, ROUND(SUM(value_per_month_usd), 2) v FROM recommendations "
            "WHERE as_of = ? AND status = 'recommended'")
-    a, b = q_local(sql, (as_of,)).iloc[0], read_sql(sql, (as_of,)).iloc[0]
-    out.append(("recommended lines and net value", int(a.n) == int(b.n) and float(a.v) == float(b.v),
-                f"local {int(a.n)} lines ${float(a.v):,.2f}, cloud {int(b.n)} lines ${float(b.v):,.2f}"))
+    for as_of in months:
+        a, b = q_local(sql, (as_of,)).iloc[0], read_sql(sql, (as_of,)).iloc[0]
+        out.append((f"{as_of} recommended lines and net value",
+                    int(a.n) == int(b.n) and float(a.v) == float(b.v),
+                    f"local {int(a.n)} lines ${float(a.v):,.2f}, "
+                    f"cloud {int(b.n)} lines ${float(b.v):,.2f}"))
     sql = "SELECT period, COUNT(*) n FROM flights WHERE period BETWEEN ? AND ? GROUP BY period"
-    from .periods import window
-    w = window(as_of, config.WINDOW_MONTHS)
+    w = (window(months[0], config.WINDOW_MONTHS)[0], window(months[-1], config.WINDOW_MONTHS)[1])
     a, b = q_local(sql, w), read_sql(sql, w)
     same = a.sort_values("period").reset_index(drop=True).equals(
         b.sort_values("period").reset_index(drop=True).astype(a.dtypes.to_dict()))
-    out.append(("flights per month", same, f"{len(b)} months, {int(b['n'].sum()):,} flights"))
+    out.append(("flights per month", same, f"{len(b)} months ({w[0]} to {w[1]}), "
+                                           f"{int(b['n'].sum()):,} flights"))
     return out
